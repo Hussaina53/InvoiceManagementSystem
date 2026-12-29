@@ -157,6 +157,10 @@
             $(btn).closest('tr').remove();
             var amounts=getAllAmounts();
             var subtotal=calculateSubtotal(amounts);
+            var discount_percent=parseFloat($('.discount_percent').val())||0;
+            getDiscountAmount(discount_percent);
+            var tax_percent=parseFloat($('.tax_percent').val())||0;
+            getTaxAmount(tax_percent);
             getTotal();
         }
     }
