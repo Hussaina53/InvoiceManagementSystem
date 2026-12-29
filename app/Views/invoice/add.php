@@ -294,7 +294,7 @@
             getDiscountAmount(discount_percent);
         });
 
-        $(document).on('change','.tax_percent',function(){
+        $(document).on('input','.tax_percent',function(){
             var tax_percent=parseFloat($(this).val())||0;
             getTaxAmount(tax_percent);
         });

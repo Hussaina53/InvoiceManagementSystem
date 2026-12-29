@@ -275,12 +275,12 @@
             $('#add_more_btn_row').before(row);
         });
 
-        $(document).on('change','.discount_percent',function(){
+        $(document).on('input','.discount_percent',function(){
             var discount_percent=parseFloat($(this).val())||0;
             getDiscountAmount(discount_percent);
         });
 
-        $(document).on('change','.tax_percent',function(){
+        $(document).on('input','.tax_percent',function(){
             var tax_percent=parseFloat($(this).val())||0;
             getTaxAmount(tax_percent);
         });
