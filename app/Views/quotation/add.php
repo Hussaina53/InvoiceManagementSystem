@@ -191,6 +191,24 @@
         $('.total_val').text(total.toFixed(2));
     }
 
+    function getDiscountAmount(discount){
+        var discount_percent=discount;
+        var sub_total=parseFloat($('#sub_total_val').text())||0;
+        var discount=sub_total*(parseFloat(discount_percent)/100);
+        var discount_amount=discount.toFixed(2);
+        $('#discount_amnt').text(discount_amount);
+        getTotal();
+    }
+
+    function getTaxAmount(tax){
+        var tax_percent=tax;
+        var sub_total=parseFloat($('#sub_total_val').text())||0;
+        var tax=sub_total*(parseFloat(tax_percent)/100);
+        var tax_amount=tax.toFixed(2);
+        $('#tax_amnt').text(tax_amount);
+        getTotal();
+    }
+
     $(document).ready(function(){
         $(document).on('change','#customer_select',function(){
             var mail_id = $('#customer_select option:selected').data('email');
@@ -214,6 +232,10 @@
             $row.find('#amount').val(rate * qty);
             var amounts=getAllAmounts();
             var subtotal=calculateSubtotal(amounts);
+            var discount_percent=parseFloat($('.discount_percent').val())||0;
+            getDiscountAmount(discount_percent);
+            var tax_percent=parseFloat($('.tax_percent').val())||0;
+            getTaxAmount(tax_percent);
             getTotal();
         });
 
@@ -255,20 +277,12 @@
 
         $(document).on('change','.discount_percent',function(){
             var discount_percent=parseFloat($(this).val())||0;
-            var sub_total=parseFloat($('#sub_total_val').text())||0;
-            var discount=sub_total*(parseFloat(discount_percent)/100);
-            var discount_amount=discount.toFixed(2);
-            $('#discount_amnt').text(discount_amount);
-            getTotal();
+            getDiscountAmount(discount_percent);
         });
 
         $(document).on('change','.tax_percent',function(){
             var tax_percent=parseFloat($(this).val())||0;
-            var sub_total=parseFloat($('#sub_total_val').text())||0;
-            var tax=sub_total*(parseFloat(tax_percent)/100);
-            var tax_amount=tax.toFixed(2);
-            $('#tax_amnt').text(tax_amount);
-            getTotal();
+            getTaxAmount(tax_percent);
         });
 
         $(document).on('click','#discard',function(){
